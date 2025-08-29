@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מעקב קלפים - וויסט</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #35532b; /* ירוק שולחן פוקר */
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 10px;
+            /* מונע גלילה על ידי התאמת גובה ה-body לגובה התצוגה */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        h1 {
+            font-size: 1.5em; /* גודל פונט מופחת לכותרת */
+            margin-bottom: 5px;
+        }
+
+        #reset-button {
+            padding: 8px 16px;
+            font-size: 0.9em;
+            cursor: pointer;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        #reset-button:active {
+            background-color: #d32f2f;
+        }
+
+        #card-container {
+            display: grid;
+            grid-template-columns: repeat(13, 1fr); /* 13 עמודות קבועות */
+            gap: 2px;
+            width: 100%;
+            height: auto;
+            flex-grow: 1; /* יגרום לקונטיינר לתפוס את כל השטח הנותר */
+            overflow: hidden; /* מונע גלילה */
+            box-sizing: border-box;
+            padding: 5px;
+        }
+
+        .card {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff;
+            color: #000;
+            border: 1px solid #000;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+            /* גובה הקלף יותאם אוטומטית לרוחב כדי לשמור על יחס תקין */
+            aspect-ratio: 0.7; 
+        }
+
+        .card.discarded {
+            background-color: #777;
+            color: #bbb;
+            opacity: 0.6;
+            border: 1px solid #777;
+        }
+
+        .card .rank {
+            font-size: 0.8em;
+            text-align: center;
+        }
+
+        .card .suit {
+            font-size: 0.8em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>מעקב קלפים - וויסט</h1>
+    <button id="reset-button">התחל משחק חדש</button>
+    <div id="card-container"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cardContainer = document.getElementById('card-container');
+            const resetButton = document.getElementById('reset-button');
+
+            const suits = ['♠️', '♥️', '♦️', '♣️'];
+            const ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+
+            // פונקציה ליצירת הקלפים
+            function createCards() {
+                cardContainer.innerHTML = '';
+                suits.forEach(suit => {
+                    ranks.forEach(rank => {
+                        const card = document.createElement('div');
+                        card.classList.add('card');
+                        card.dataset.suit = suit;
+                        card.dataset.rank = rank;
+                        card.innerHTML = `<span class="rank">${rank}</span><span class="suit">${suit}</span>`;
+                        cardContainer.appendChild(card);
+                    });
+                });
+            }
+
+            // פונקציה לטיפול בלחיצה על קלף
+            function handleCardClick(event) {
+                const card = event.target.closest('.card');
+                if (card) {
+                    card.classList.toggle('discarded');
+                }
+            }
+
+            // פונקציה לאיפוס המצב
+            function resetCards() {
+                const allCards = document.querySelectorAll('.card');
+                allCards.forEach(card => {
+                    card.classList.remove('discarded');
+                });
+            }
+
+            // הוספת האזנה לאירועים
+            cardContainer.addEventListener('click', handleCardClick);
+            resetButton.addEventListener('click', resetCards);
+
+            // יוצר את הקלפים בפעם הראשונה
+            createCards();
+        });
+    </script>
+</body>
+</html>
